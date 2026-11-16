@@ -47,4 +47,5 @@ public class Movimiento {
         infoMovimiento += "Cantidad: " + this.cantidad + "€" + "\n";
         return infoMovimiento;
     }
+
 }
