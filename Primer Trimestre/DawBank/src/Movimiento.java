@@ -4,7 +4,7 @@ import java.time.format.DateTimeFormatter;
 public class Movimiento {
 
     private int id;
-    private String fecha;
+    private LocalDateTime fecha;
     private Tipo tipo;
     private double cantidad;
 
@@ -16,7 +16,7 @@ public class Movimiento {
 
     public Movimiento(Tipo tipo, double cantidad){
         this.id = contadorMoviemiento;
-        this.fecha = LocalDateTime.now().format(dtf);
+        this.fecha = LocalDateTime.now();
         this.tipo = tipo;
         this.cantidad = cantidad;
 
@@ -27,7 +27,7 @@ public class Movimiento {
         return this.id;
     }
 
-    public String getFecha(){
+    public LocalDateTime getFecha(){
         return this.fecha;
     }
 
