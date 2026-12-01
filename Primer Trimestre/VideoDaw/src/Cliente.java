@@ -23,7 +23,7 @@ public class Cliente {
 
         this.fechaBaja = null;
         this.peliculas = new Pelicula[10];
-        this.numSocio = "S/-0000" + contadorSocios;
+        this.numSocio = String.format("S-%04d", contadorSocios);
         contadorSocios++;
     }
 
@@ -51,23 +51,31 @@ public class Cliente {
         return this.fechaNacimiento;
     }
 
-    public void setDireccion(){
+    public void setDireccion(String direccion) {
         this.direccion = direccion;
     }
 
-    public void setFechaBaja(){
+    public void setFechaBaja(LocalDate fechaBaja) {
         this.fechaBaja = fechaBaja;
     }
 
     public String mostrarInfoCliente() {
-        return "Cliente{" +
-                "dni='" + this.dni + '\'' +
-                ", nombre='" + this.nombre + '\'' +
-                ", numSocio='" + this.numSocio + '\'' +
-                ", direccion='" + this.direccion + '\'' +
-                ", fechaNacimiento=" + this.fechaNacimiento.format(this.formatter) +
-                ", fechaBaja=" + this.fechaBaja.format(this.formatter) +
-                '}';
+
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("DNI: ").append(this.dni).append("\n");
+        sb.append("Nombre: ").append(this.nombre).append("\n");
+        sb.append("Numero de socio: ").append(this.numSocio).append("\n");
+        sb.append("Direccion: ").append(this.direccion).append("\n");
+        sb.append("Fecha nacimiento: ").append(this.fechaNacimiento.format(this.formatter)).append("\n");
+
+        if (this.fechaBaja == null) {
+            sb.append("Fecha baja: Cliente activo\n");
+        } else {
+            sb.append("Fecha baja: ").append(this.fechaBaja.format(this.formatter)).append("\n");
+        }
+
+        return sb.toString();
     }
 
     @Override
@@ -83,19 +91,69 @@ public class Cliente {
         return sb.toString();
     }
 
-    public String mostrarPeliculasAlquiladas(){
-        String info = "No hay peliculas alquiladas";
-        if(this.contadorPeliculas > 0){
-            info = "";
-            for(int i = 0; i < this.contadorPeliculas; i++){
-                info += peliculas[i].toString() + "\n";
-            }
+    public String mostrarPeliculasAlquiladas() {
+
+        if (this.contadorPeliculas == 0) {
+            return "No hay peliculas alquiladas.";
         }
-        return info;
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < this.contadorPeliculas; i++) {
+
+            sb.append("Codigo: ").append(this.peliculas[i].getCodigo());
+            sb.append(" | Titulo: ").append(this.peliculas[i].getTitulo());
+            sb.append("\n");
+        }
+
+        return sb.toString();
     }
 
-    public void alquilarPelicula(Pelicula pelicula){
-        this.peliculas[this.contadorPeliculas] = pelicula;
-        this.contadorPeliculas++;
+    public boolean alquilarPelicula(Pelicula pelicula) {
+
+        boolean resultado = false;
+
+        if (pelicula != null && this.contadorPeliculas < this.peliculas.length) {
+
+            this.peliculas[this.contadorPeliculas] = pelicula;
+            this.contadorPeliculas++;
+
+            resultado = true;
+        }
+
+        return resultado;
+    }
+
+    public boolean devolverPelicula(Pelicula pelicula) {
+
+        boolean resultado = false;
+        int index = -1;
+
+        if (pelicula != null) {
+
+            for (int i = 0; i < this.contadorPeliculas; i++) {
+
+                if (this.peliculas[i].getCodigo().equalsIgnoreCase(pelicula.getCodigo())) {
+                    index = i;
+                    break;
+                }
+            }
+
+            if (index != -1) {
+
+                this.peliculas[index] = this.peliculas[this.contadorPeliculas - 1];
+                this.peliculas[this.contadorPeliculas - 1] = null;
+
+                this.contadorPeliculas--;
+
+                resultado = true;
+            }
+        }
+
+        return resultado;
+    }
+
+    public boolean tienePeliculasAlquiladas() {
+        return this.contadorPeliculas > 0;
     }
 }

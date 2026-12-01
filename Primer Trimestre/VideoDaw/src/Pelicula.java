@@ -89,4 +89,8 @@ public class Pelicula {
         sb.append("}");
         return sb.toString();
     }
+
+    public String mostrarInfoPelicula() {
+        return this.toString();
+    }
 }
