@@ -237,8 +237,6 @@ public class GestionVideoDaw {
         entrada.close();
     }
 
-    // MOSTRAR MENU PRINCIPAL
-
     private static void mostrarMenu() {
 
         System.out.println("\n========== VIDEODAW ==========");
@@ -252,7 +250,6 @@ public class GestionVideoDaw {
         System.out.println("8. Salir.");
     }
 
-    // VALIDAR OPCIONES DEL MENU
 
     private static int leerOpcion(Scanner entrada, int minimo, int maximo) {
 
@@ -283,7 +280,6 @@ public class GestionVideoDaw {
         } while (true);
     }
 
-    // PEDIR TEXTO NO VACIO
 
     private static String pedirTexto(Scanner entrada, String mensaje) {
 
@@ -302,7 +298,6 @@ public class GestionVideoDaw {
         return texto;
     }
 
-    // PEDIR DNI
 
     private static String pedirDni(Scanner entrada) {
 
@@ -322,22 +317,11 @@ public class GestionVideoDaw {
         return dni;
     }
 
-    // VALIDAR DNI
 
     private static boolean validarDni(String dni) {
-
-        if (!dni.matches("[0-9]{8}[A-Z]")) {
-            return false;
-        }
-
-        String letras = "TRWAGMYFPDXBNJZSQVHLCKE";
-
-        int numero = Integer.parseInt(dni.substring(0, 8));
-
-        return dni.charAt(8) == letras.charAt(numero % 23);
+        return dni.matches("[0-9]{8}[A-Z]");
     }
 
-    // PEDIR CIF
 
     private static String pedirCif(Scanner entrada) {
 
@@ -357,51 +341,11 @@ public class GestionVideoDaw {
         return cif;
     }
 
-    // VALIDAR CIF
 
     private static boolean validarCif(String cif) {
-
-        if (!cif.matches("[ABCDEFGHJNPQRSUVW][0-9]{7}[0-9A-J]")) {
-            return false;
-        }
-
-        int suma = 0;
-
-        for (int i = 1; i <= 7; i++) {
-
-            int numero = Integer.parseInt(cif.substring(i, i + 1));
-
-            if (i % 2 != 0) {
-
-                numero = numero * 2;
-                suma += numero / 10 + numero % 10;
-
-            } else {
-
-                suma += numero;
-            }
-        }
-
-        int control = (10 - suma % 10) % 10;
-
-        char letraControl = "JABCDEFGHI".charAt(control);
-        char numeroControl = "0123456789".charAt(control);
-
-        char inicial = cif.charAt(0);
-        char ultimo = cif.charAt(8);
-
-        if ("ABEH".indexOf(inicial) != -1) {
-            return ultimo == numeroControl;
-        }
-
-        if ("PQRSNW".indexOf(inicial) != -1) {
-            return ultimo == letraControl;
-        }
-
-        return ultimo == numeroControl || ultimo == letraControl;
+        return cif.matches("[A-Z][0-9]{7}[0-9A-Z]");
     }
 
-    // PEDIR Y VALIDAR CODIGO DE PELICULA
 
     private static String pedirCodigoPelicula(Scanner entrada) {
 
